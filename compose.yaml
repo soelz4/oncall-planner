@@ -1,0 +1,57 @@
+name: oncall-planner
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: oncall
+      POSTGRES_USER: oncall
+      POSTGRES_PASSWORD: oncall
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "oncall", "-d", "oncall"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - postgres-data:/var/lib/postgresql
+
+  backend:
+    build: ./back
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://oncall:oncall@postgres:5432/oncall
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-}
+      ONCALL_ADMIN_PASSWORD: ${ONCALL_ADMIN_PASSWORD:-admin}
+    command:
+      - sh
+      - -ec
+      - |
+        python manage.py migrate --noinput
+        python manage.py ensure_admin
+        exec python -m config.runtime
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/readyz', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+
+  frontend:
+    build: ./front
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      BACKEND_URL: http://backend:8080
+    ports:
+      - "127.0.0.1:${ONCALL_PORT:-3001}:3000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+
+volumes:
+  postgres-data:

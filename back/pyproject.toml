@@ -1,0 +1,30 @@
+[project]
+name = "oncall-planner-backend"
+version = "1.0.97"
+description = "Django backend for the on-call planner."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "arabic-reshaper>=3.0.0,<4",
+    "django>=5.2,<6",
+    "djangorestframework>=3.16,<4",
+    "gunicorn>=23,<24",
+    "python-bidi>=0.6.6,<1",
+    "jdatetime>=5.2.0,<6",
+    "openpyxl>=3.1.5,<4",
+    "ortools>=9.12,<10",
+    "psycopg[binary]>=3.2,<4",
+    "pypdf>=5.9,<6",
+    "reportlab>=4.2,<5",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.1,<9",
+    "pytest-django>=4.11,<5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+DJANGO_SETTINGS_MODULE = "config.settings"
