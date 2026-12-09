@@ -1,0 +1,19 @@
+name: oncall-planner-frontend
+
+services:
+  frontend:
+    build: .
+    environment:
+      BACKEND_URL: ${BACKEND_URL:-http://backend:8080}
+    ports:
+      - "127.0.0.1:${ONCALL_PORT:-3001}:3000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    networks:
+      - web
+
+networks:
+  web:
+    name: oncall-planner-web
+    external: true

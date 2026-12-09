@@ -68,7 +68,12 @@ npm run build
 
 ## Docker Compose
 
-Follow the [root setup guide](../README.md) to start the full stack and sign in.
+Start the frontend from the repository root after setting up the backend and
+shared network in the [setup guide](../README.md).
+
+```sh
+docker compose -f front/compose.yaml up --build -d --wait
+```
 
 The Vazirmatn font and robot favicon (`src/app/icon.png`) are bundled locally. The runtime does not require internet access.
 The notification-center button uses a locally bundled

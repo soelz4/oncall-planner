@@ -6,8 +6,15 @@ data. The Next.js frontend connects through the internal backend Service.
 
 ## Development
 
-Start the full stack with [Docker Compose](../README.md). For standalone API
-development, use Python 3.12+ and uv and run these commands from `back/`:
+The backend Compose project runs Django and PostgreSQL. Start it from the
+repository root after creating the shared network in the [setup guide](../README.md).
+
+```sh
+docker compose -f back/compose.yaml up --build -d --wait
+```
+
+For standalone API development, use Python 3.12+ and uv. Run these commands
+from `back/`.
 
 ```sh
 uv sync --locked
@@ -57,7 +64,7 @@ Test buttons send real test messages even when automatic sending is disabled;
 tests do not mark scheduled reminders as sent. Preview planned messages with:
 
 ```bash
-docker compose exec backend python manage.py oncall_reminders --dry-run
+docker compose -f back/compose.yaml exec backend python manage.py oncall_reminders --dry-run
 ```
 
 ## Checks

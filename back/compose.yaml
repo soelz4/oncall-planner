@@ -16,7 +16,7 @@ services:
       - postgres-data:/var/lib/postgresql
 
   backend:
-    build: ./back
+    build: .
     depends_on:
       postgres:
         condition: service_healthy
@@ -39,19 +39,14 @@ services:
     read_only: true
     tmpfs:
       - /tmp:size=16m,mode=1777
-
-  frontend:
-    build: ./front
-    depends_on:
-      backend:
-        condition: service_healthy
-    environment:
-      BACKEND_URL: http://backend:8080
-    ports:
-      - "127.0.0.1:${ONCALL_PORT:-3001}:3000"
-    read_only: true
-    tmpfs:
-      - /tmp:size=16m,mode=1777
+    networks:
+      - default
+      - web
 
 volumes:
   postgres-data:
+
+networks:
+  web:
+    name: oncall-planner-web
+    external: true
