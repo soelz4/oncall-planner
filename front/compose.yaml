@@ -6,7 +6,7 @@ services:
     environment:
       BACKEND_URL: ${BACKEND_URL:-http://backend:8080}
     ports:
-      - "127.0.0.1:${ONCALL_PORT:-3001}:3000"
+      - "${ONCALL_BIND_IP:-127.0.0.1}:${ONCALL_PORT:-3001}:3000"
     read_only: true
     tmpfs:
       - /tmp:size=16m,mode=1777

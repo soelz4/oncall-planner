@@ -21,19 +21,20 @@ Open [http://127.0.0.1:3001](http://127.0.0.1:3001) and sign in with username
 `admin` and password `admin`. This account has system administrator access.
 Use the team's member editor to add a roster before generating a schedule.
 
-The web app is bound to the local machine. PostgreSQL stores schedules, rosters,
-and the administrator account in the backend stack's volume. Run either command
-to stop the corresponding stack.
+PostgreSQL stores schedules, rosters, and the administrator account in the
+backend stack's volume. Run either command to stop the corresponding stack.
 
 ```sh
 docker compose -f front/compose.yaml down
 docker compose -f back/compose.yaml down
 ```
 
-Set `ONCALL_PORT` to change the frontend port or `BACKEND_URL` to point the
-frontend at a different API. Set `ONCALL_ADMIN_PASSWORD` to override the default
-password and `DJANGO_SECRET_KEY` to keep browser sessions valid across backend
-restarts. These variables can go in a root `.env` file.
+Set `ONCALL_BIND_IP` to the host's LAN IP to make the frontend reachable on that
+network. The default bind address is `127.0.0.1`. Set `ONCALL_PORT` to change the
+frontend port or `BACKEND_URL` to point the frontend at a different API. Set
+`ONCALL_ADMIN_PASSWORD` to override the default password and `DJANGO_SECRET_KEY`
+to keep browser sessions valid across backend restarts. Put frontend variables
+in `front/.env` and backend variables in `back/.env`.
 
 See the [backend guide](back/README.md) and [frontend guide](front/README.md)
 for standalone development and testing.
