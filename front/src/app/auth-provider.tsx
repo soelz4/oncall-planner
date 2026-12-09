@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import AuthScreen from "./auth-screen";
 import { mutationTopics, publishDataChange } from "./data-updates";
 import { useDataRefresh } from "./use-data-refresh";
 
@@ -123,19 +124,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(() => ({ ready, authFetch, logout, profile: profile ?? emptyProfile }), [ready, profile, authFetch, logout]);
-  if (loading) return <main className="auth-loading"><div className="auth-loading-card"><span className="loading-spinner" /><strong>در حال بررسی ورود…</strong></div></main>;
-  if (!initialized) return <main className="auth-loading"><div><strong>{authError}</strong><button className="retry-button" type="button" onClick={() => window.location.reload()}>تلاش دوباره</button></div></main>;
-  if (!ready) return (
-    <main className="auth-loading">
-      <form className="auth-loading-card auth-login" onSubmit={submit}>
-        <h1>ورود به برنامه‌ریز آنکال</h1>
-        <label>نام کاربری<input name="username" autoComplete="username" dir="ltr" required /></label>
-        <label>گذرواژه<input name="password" type="password" autoComplete="current-password" dir="ltr" required /></label>
-        {authError && <p role="alert">{authError}</p>}
-        <button type="submit" disabled={pending}>{pending ? "در حال ورود…" : "ورود"}</button>
-      </form>
-    </main>
-  );
+  if (!ready) return <AuthScreen loading={loading} initialized={initialized} pending={pending} error={authError} onSubmit={submit} />;
   return <AuthContext.Provider value={value}>{authError && <p className="auth-error" role="alert">{authError}</p>}{children}</AuthContext.Provider>;
 }
 

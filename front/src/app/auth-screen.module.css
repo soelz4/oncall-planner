@@ -1,0 +1,249 @@
+.screen {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: clamp(24px, 5vh, 52px);
+  width: min(1120px, calc(100% - 40px));
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-block: clamp(16px, 4vh, 40px) clamp(28px, 7vh, 70px);
+}
+
+.header,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header {
+  justify-content: space-between;
+}
+
+.brand {
+  color: var(--color-foreground);
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  font-weight: 800;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-self: center;
+  min-height: 500px;
+  overflow: clip;
+  border: 1px solid var(--color-border);
+  border-radius: 28px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.panel {
+  display: grid;
+  align-content: center;
+  gap: 26px;
+  min-width: 0;
+  padding: clamp(28px, 5.2vw, 64px);
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+
+.panel h1::before {
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin-block-end: 15px;
+  border-radius: 4px;
+  background: var(--color-primary);
+  content: "";
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+}
+
+.field,
+.recovery {
+  display: grid;
+  gap: 8px;
+}
+
+.field label {
+  color: var(--color-label);
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.field input,
+.password {
+  width: 100%;
+  min-height: 52px;
+  border: 1px solid var(--color-control-border);
+  border-radius: 12px;
+  background: var(--color-input);
+  color: var(--color-foreground);
+}
+
+.field input {
+  min-width: 0;
+  padding: 10px 14px;
+}
+
+.password {
+  display: flex;
+  align-items: center;
+  padding-inline-end: 3px;
+  direction: ltr;
+}
+
+.password input {
+  min-height: 50px;
+  border: 0;
+  background: transparent;
+}
+
+.passwordToggle {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.passwordToggle:hover {
+  background: var(--color-muted);
+}
+
+.submit {
+  --color-accent: var(--color-primary-solid);
+  --color-accent-hover: color-mix(in srgb, var(--color-primary-solid) 86%, var(--color-foreground));
+  justify-content: space-between;
+  min-height: 52px;
+  margin-block-start: 4px;
+  border-radius: 12px;
+}
+
+.submit span {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.status,
+.error {
+  margin: 0;
+  font-size: .88rem;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-subtle);
+}
+
+.error {
+  padding: 10px 12px;
+  border: 1px solid var(--color-error-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-error-background);
+  color: var(--color-danger);
+}
+
+.recovery {
+  justify-items: start;
+  gap: 16px;
+}
+
+.art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  border-inline-start: 1px solid var(--color-border);
+  background:
+    radial-gradient(circle at 12% 27%, #d7ddff 0 1px, transparent 2px),
+    radial-gradient(circle at 80% 16%, #b4caff 0 1px, transparent 2px),
+    radial-gradient(circle at 81% 75%, #d9e3ff 0 1px, transparent 2px),
+    radial-gradient(circle at 23% 78%, #c4b5fd 0 1px, transparent 2px),
+    radial-gradient(ellipse at 63% 42%, #314470 0%, transparent 63%),
+    radial-gradient(ellipse at 12% 91%, #372858 0%, transparent 55%),
+    #111629;
+}
+
+.art::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle, rgb(208 217 255 / 27%) 0 .7px, transparent 1.15px) 0 0 / 24px 24px;
+  mask-image: radial-gradient(ellipse, transparent 18%, #000 65%, transparent 100%);
+  content: "";
+}
+
+.orbit {
+  position: absolute;
+  width: 90%;
+  height: 64%;
+  border: 1px solid rgb(184 193 244 / 19%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgb(184 193 244 / 6%), 0 0 0 52px rgb(184 193 244 / 5%);
+  transform: rotate(-24deg);
+}
+
+.constellation {
+  position: relative;
+  width: min(76%, 396px);
+  height: auto;
+  filter: drop-shadow(0 0 22px rgb(153 178 255 / 20%));
+}
+
+@media (max-width: 720px) {
+  .screen {
+    grid-template-rows: auto auto;
+    align-content: start;
+    gap: 18px;
+    width: min(480px, calc(100% - 30px));
+  }
+
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  .panel {
+    gap: 21px;
+    padding: 25px clamp(19px, 5.5vw, 28px) 28px;
+  }
+
+  .art {
+    height: clamp(145px, 48vw, 235px);
+    border-block-start: 1px solid var(--color-border);
+    border-inline-start: 0;
+  }
+
+  .constellation {
+    position: absolute;
+    inset: 4% 12%;
+    width: 76%;
+    height: 92%;
+    object-fit: contain;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .submit {
+    animation: none;
+    transition: none;
+  }
+}

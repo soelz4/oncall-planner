@@ -2,6 +2,10 @@
 
 The Django API lives in `back/`. The Next.js web app lives in `front/`.
 
+## Overview
+
+![On-call planner calendar in dark mode](<Screenshot 2026-12-09 at 09-49-55 برنامه‌ریز آنکال.png>)
+
 ## Run locally
 
 From the repository root, create the shared Docker network once. Then start the
